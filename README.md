@@ -27,10 +27,14 @@ Download [`pacman.json`](https://raw.githubusercontent.com/mmahdishokri/t3code-p
 
 ## Highlights
 
-- **Real 3-minute simulated match (180s):** Baked into pure CSS + SVG SMIL — **233/233 pellets**, **4/4 Power Pellets**, frightened ghosts with blue/white warning flashes, escalating score popups (`200` / `400`), eyes racing back to the Ghost House, and bonus fruits.
+- **Real 3-minute simulated match (180s):** Baked into pure CSS + SVG SMIL — **233/233 pellets**, **4/4 Power Pellets**, frightened ghosts with blue/white warning flashes, escalating score popups (`200` / `400`), eyes racing back to the Ghost House, and bonus fruits. Pellets are eaten through a single mask that follows Pac-Man's route, so the whole backdrop fits in ~37K characters.
 - **Zero illegal pass-throughs:** Verified across every tick (0 hostile collisions, 0 mid-tick edge swaps).
-- **Minimal arcade menu sidebar:** Clean CRT scanline bezel, electric blue double-line frame, and glowing Pac-Man thread cursors on hover & active selection.
-- **High-contrast reading scrim:** Translucent dark CRT backing behind messages so text stays razor-sharp over the live maze.
+- **Arcade cabinet sidebar:** `1UP / HIGH SCORE` marquee, lives · `READY!` · fruit HUD, a ghost per thread (10 colours), and status sprites — chomping Pac-Man for *Working*, frightened ghost for *Waiting*, cherry for *Done*.
+- **Agent activity as a maze:** finished tool groups are eaten pellets, the running one is a power pellet, thinking is a pair of ghost eyes, errors are Blinky, subagents are a ghost train with per-agent status (Pac-Man running, cherry completed, frightened ghost waiting), and the timeline minimap is a pellet column with Pac-Man at your scroll position.
+- **Composer mood buddy:** the text box stays clean; a ghost stands next to it — sad while it's empty, happier and bigger the more lines you write (up to starry eyes).
+- **Readable messages:** solid dark cards, warm off-white text, Persian (RTL) friendly line height and mirrored decorations, maze-framed code blocks and tables, pellet bullets.
+- **Attract mode:** the empty new-thread page shows the character roll call, a coffee-break chase and `PRESS START`.
+- Respects `prefers-reduced-motion`.
 
 ## Regenerate
 
@@ -38,4 +42,4 @@ Download [`pacman.json`](https://raw.githubusercontent.com/mmahdishokri/t3code-p
 python3 scripts/generate.py
 ```
 
-Runs the simulator, verifies zero wall/ghost collisions, and regenerates `pacman.json` and `assets/pacman-live.svg`.
+Runs the simulator, verifies zero wall/ghost collisions, appends the UI details from `styles/sections.css`, checks the theme stays under T3's 100,000-character CSS limit, and regenerates `pacman.json` and `assets/pacman-live.svg`.
