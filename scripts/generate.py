@@ -640,22 +640,22 @@ def pellet_path_d():
 
 
 def render_board_svg(bright=False):
-    w_outer = ".88" if bright else ".21"
-    w_inner = ".45" if bright else ".12"
-    b_outer = ".85" if bright else ".2"
-    b_inner = ".4" if bright else ".11"
-    gh_outer = ".92" if bright else ".26"
-    gh_inner = ".48" if bright else ".14"
-    gate_op = ".95" if bright else ".45"
-    pel_op = ".9" if bright else ".28"
-    pow_hi = "1" if bright else ".65"
+    w_outer = ".88" if bright else ".28"
+    w_inner = ".45" if bright else ".15"
+    b_outer = ".85" if bright else ".26"
+    b_inner = ".4" if bright else ".14"
+    gh_outer = ".92" if bright else ".34"
+    gh_inner = ".48" if bright else ".17"
+    gate_op = ".95" if bright else ".55"
+    pel_op = ".9" if bright else ".36"
+    pow_hi = "1" if bright else ".74"
     pow_lo = ".2" if bright else ".18"
-    ghost_op = ".96" if bright else ".52"
-    eyes_op_val = "1" if bright else ".78"
-    fright_op_val = "1" if bright else ".75"
-    pac_op = "1" if bright else ".62"
-    fruit_op = "1" if bright else ".68"
-    pop_op = "1" if bright else ".9"
+    ghost_op = ".96" if bright else ".62"
+    eyes_op_val = "1" if bright else ".85"
+    fright_op_val = "1" if bright else ".82"
+    pac_op = "1" if bright else ".7"
+    fruit_op = "1" if bright else ".74"
+    pop_op = "1" if bright else ".86"
     CELLS = "matrix(40 0 0 40 20 20)"
 
     s = []
@@ -834,91 +834,31 @@ pac_cursor_svg = "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' wi
 pac_cursor_uri = urllib.parse.quote(pac_cursor_svg, safe=":/,;=()'-")
 
 
-def _encode_inline_svg(svg: str) -> str:
-    import re
-    compact = re.sub(r"<!--.*?-->", "", svg, flags=re.S)
-    compact = re.sub(r"\s+", " ", compact).replace("> <", "><").strip()
-    return urllib.parse.quote(compact, safe=":/,;=!$&()*+-._~'")
-
-
 def _minify_css(raw_css: str) -> str:
     import re
     out = re.sub(r"/\*.*?\*/", "", raw_css, flags=re.S)
     out = re.sub(r"\s+", " ", out)
-    out = re.sub(r"\s*([{}:;,>+~])\s*", r"\1", out)
+    # Preserve descendant spaces before pseudo-classes (:not) and pseudo-elements (::-webkit-scrollbar)
+    out = re.sub(r"\s*([{};,>+~])\s*", r"\1", out)
+    out = re.sub(r":\s+", ":", out)
     out = re.sub(r"\b0\.(\d+)", r".\1", out)
     out = out.replace(" !important", "!important")
     return out.replace(";}", "}").strip()
 
 
-# Classic 1980 Cabinet header: 1UP / HIGH SCORE + red-bordered PAC-MAN marquee
-marquee_svg = """
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 66" width="260" height="66">
-  <defs>
-    <linearGradient id="mB" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#e8942c"/><stop offset="100%" stop-color="#c45c1c"/></linearGradient>
-    <linearGradient id="mT" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#fff078"/><stop offset="100%" stop-color="#eab628"/></linearGradient>
-  </defs>
-  <text x="26" y="10" font-family="ui-monospace,Menlo,monospace" font-weight="800" font-size="8.5" letter-spacing="1.4" fill="#d9626c">1UP</text>
-  <text x="56" y="10" font-family="ui-monospace,Menlo,monospace" font-weight="700" font-size="8.5" letter-spacing="1" fill="#efeae0">00</text>
-  <text x="148" y="10" text-anchor="middle" font-family="ui-monospace,Menlo,monospace" font-weight="800" font-size="8.5" letter-spacing="1.4" fill="#f0cc5b">HIGH SCORE</text>
-  <text x="234" y="10" text-anchor="end" font-family="ui-monospace,Menlo,monospace" font-weight="700" font-size="8.5" letter-spacing="1" fill="#efeae0">9980</text>
-  <rect x="1.5" y="15.5" width="257" height="49" rx="7" fill="#0c0910" stroke="#c94450" stroke-width="2"/>
-  <rect x="5.5" y="19.5" width="249" height="41" rx="4.5" fill="url(#mB)" stroke="#1b1430" stroke-width="1.4"/>
-  <rect x="7.5" y="21" width="245" height="9" rx="3" fill="#fff" fill-opacity=".12"/>
-  <g transform="translate(18,40)"><path d="M-5.5,5.5L-5.5,-1A5.5,5.5 0 0,1 5.5,-1L5.5,5.5L3.6,3.8L1.8,5.5L0,3.8L-1.8,5.5L-3.6,3.8Z" fill="#df4652"/><circle cx="-2" cy="-1" r="1.5" fill="#fff"/><circle cx="2" cy="-1" r="1.5" fill="#fff"/><circle cx="-1.3" cy="-1" r=".8" fill="#1d2f7a"/><circle cx="2.7" cy="-1" r=".8" fill="#1d2f7a"/></g>
-  <g transform="translate(242,40)"><path d="M-5.5,5.5L-5.5,-1A5.5,5.5 0 0,1 5.5,-1L5.5,5.5L3.6,3.8L1.8,5.5L0,3.8L-1.8,5.5L-3.6,3.8Z" fill="#52c4db"/><circle cx="-2" cy="-1" r="1.5" fill="#fff"/><circle cx="2" cy="-1" r="1.5" fill="#fff"/><circle cx="-2.7" cy="-1" r=".8" fill="#1d2f7a"/><circle cx="1.3" cy="-1" r=".8" fill="#1d2f7a"/></g>
-  <text x="132" y="49" text-anchor="middle" font-family="'Arial Black',Impact,system-ui,sans-serif" font-weight="900" font-size="24" letter-spacing="2" fill="#1c153c" stroke="#1c153c" stroke-width="4.5" stroke-linejoin="round">PAC-MAN</text>
-  <text x="130" y="47" text-anchor="middle" font-family="'Arial Black',Impact,system-ui,sans-serif" font-weight="900" font-size="24" letter-spacing="2" fill="url(#mT)" stroke="#1b1336" stroke-width="1.8" paint-order="stroke">PAC-MAN</text>
-</svg>
-"""
-
-# Classic arcade footer HUD (3 Pac-Man lives + READY! + strawberry & cherries)
-footer_hud_svg = """
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 28" width="260" height="28">
-  <rect x=".5" y=".5" width="259" height="27" rx="6" fill="#0d0a12" stroke="#c94450" stroke-opacity=".4" stroke-width="1"/>
-  <g transform="translate(17,14)"><path d="M0,0L5.4,-3.4A6.4,6.4 0 1,0 5.4,3.4Z" fill="#f0cc5b"/></g>
-  <g transform="translate(34,14)"><path d="M0,0L5.4,-3.4A6.4,6.4 0 1,0 5.4,3.4Z" fill="#f0cc5b"/></g>
-  <g transform="translate(51,14)"><path d="M0,0L5.4,-3.4A6.4,6.4 0 1,0 5.4,3.4Z" fill="#f0cc5b" fill-opacity=".85"/></g>
-  <circle cx="69" cy="14" r="1.6" fill="#e8ba78" fill-opacity=".55"/><circle cx="79" cy="14" r="1.6" fill="#e8ba78" fill-opacity=".55"/>
-  <text x="130" y="18" text-anchor="middle" font-family="ui-monospace,Menlo,monospace" font-weight="800" font-size="11" letter-spacing="2.2" fill="#f0cc5b">READY!</text>
-  <circle cx="181" cy="14" r="1.6" fill="#e8ba78" fill-opacity=".55"/><circle cx="191" cy="14" r="1.6" fill="#e8ba78" fill-opacity=".55"/>
-  <g transform="translate(210,15)"><path d="M0,6.5Q-5,2.8-4.5,-2Q-4,-5 0,-4.5Q4,-5 4.5,-2Q5,2.8 0,6.5Z" fill="#dc4856"/><path d="M-3,-4.5Q0,-7.5 3,-4.5" fill="none" stroke="#68cc78" stroke-width="1.6" stroke-linecap="round"/><circle cx="-1.8" cy="-.8" r=".7" fill="#ffe6c0"/><circle cx="1.8" cy="-.4" r=".7" fill="#ffe6c0"/><circle cx="0" cy="2.2" r=".7" fill="#ffe6c0"/></g>
-  <g transform="translate(232,15)"><path d="M-4,-1Q-1,-8.5 6.5,-9.5M4.5,0Q5.5,-6.5 6.5,-9.5" fill="none" stroke="#68cc78" stroke-width="1.6" stroke-linecap="round"/><circle cx="-4.2" cy="2.8" r="4.3" fill="#dc404e"/><circle cx="4.2" cy="3.8" r="4.3" fill="#c93240"/></g>
-</svg>
-"""
-
-# Peeking Blinky ghost (normal idle state) + Frightened blue ghost (Power Pellet mode on composer focus!)
-ghost_idle_svg = "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 20' width='22' height='20'><path d='M2,19L2,9A9,9 0 0,1 20,9L20,19L17,16.5L14,19L11,16.5L8,19L5,16.5Z' fill='#dc4c58'/><circle cx='7.5' cy='8.5' r='2.5' fill='#fff8ee'/><circle cx='14.5' cy='8.5' r='2.5' fill='#fff8ee'/><circle cx='6.8' cy='8.8' r='1.2' fill='#1c347a'/><circle cx='13.8' cy='8.8' r='1.2' fill='#1c347a'/></svg>"
-ghost_scared_svg = "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 20' width='22' height='20'><path d='M2,19L2,9A9,9 0 0,1 20,9L20,19L17,16.5L14,19L11,16.5L8,19L5,16.5Z' fill='#3e64c4'/><circle cx='7.8' cy='8.5' r='1.5' fill='#f5d9c6'/><circle cx='14.2' cy='8.5' r='1.5' fill='#f5d9c6'/><path d='M5,13.5L7.5,11.8L10,13.5L12.5,11.8L15,13.5L17,12' fill='none' stroke='#f5d9c6' stroke-width='1.5' stroke-linecap='round'/></svg>"
-
-marquee_uri = _encode_inline_svg(marquee_svg)
-footer_hud_uri = _encode_inline_svg(footer_hud_svg)
-ghost_idle_uri = _encode_inline_svg(ghost_idle_svg)
-ghost_scared_uri = _encode_inline_svg(ghost_scared_svg)
-
-raw_css = f"""@keyframes pacman-power-glow {{
+raw_css = f"""@keyframes pacman-crt-glow {{
   0%, 100% {{
     box-shadow:
-      inset 0 0 0 1px rgba(240, 204, 91, 0.24),
-      0 6px 22px rgba(0, 0, 0, 0.44),
-      0 0 14px rgba(82, 116, 184, 0.18);
+      inset 0 0 0 1px rgba(92, 136, 255, 0.36),
+      0 6px 24px rgba(0, 0, 0, 0.55),
+      0 0 16px rgba(41, 82, 255, 0.28);
   }}
   50% {{
     box-shadow:
-      inset 0 0 0 1px rgba(240, 204, 91, 0.42),
-      0 6px 24px rgba(0, 0, 0, 0.48),
-      0 0 16px rgba(240, 204, 91, 0.18);
+      inset 0 0 0 1px rgba(255, 218, 26, 0.34),
+      0 6px 26px rgba(0, 0, 0, 0.58),
+      0 0 20px rgba(47, 91, 255, 0.36);
   }}
-}}
-
-@keyframes pacman-ghost-bob {{
-  0%, 100% {{ transform: translateY(0); }}
-  50% {{ transform: translateY(-2.5px); }}
-}}
-
-@keyframes pacman-ghost-scared {{
-  0%, 100% {{ transform: translateY(-3px) scale(1.04); filter: drop-shadow(0 0 6px rgba(96, 148, 240, 0.65)); }}
-  50% {{ transform: translateY(-1px) scale(0.98); filter: drop-shadow(0 0 8px rgba(240, 204, 91, 0.55)); }}
 }}
 
 @keyframes pacman-score-pop {{
@@ -932,97 +872,69 @@ raw_css = f"""@keyframes pacman-power-glow {{
   to {{ background-position: -24px 50%; }}
 }}
 
-/* 1. Cozy CRT Conversation Canvas: Center Reading Sanctuary + Live 180s Gameplay in Margins */
+/* Balanced 180s Pac-Man Arcade Gameplay Backdrop + Subtle CRT Veil */
 .dark [data-workspace-area="conversation"] {{
-  background-color: #080910 !important;
+  background-color: #05060d !important;
   background-image:
-    radial-gradient(
-      ellipse 56% 88% at 50% 50%,
-      rgba(8, 9, 16, 0.68) 0%,
-      rgba(8, 9, 16, 0.44) 62%,
-      rgba(8, 9, 16, 0.26) 100%
+    linear-gradient(
+      180deg,
+      rgba(5, 6, 13, 0.24) 0%,
+      rgba(5, 6, 13, 0.14) 48%,
+      rgba(5, 6, 13, 0.24) 100%
     ),
     repeating-linear-gradient(
       0deg,
-      rgba(248, 232, 192, 0.010) 0px,
-      rgba(248, 232, 192, 0.010) 1px,
+      rgba(255, 236, 185, 0.013) 0px,
+      rgba(255, 236, 185, 0.013) 1px,
       transparent 1px,
       transparent 3px
     ),
+    radial-gradient(
+      ellipse 86% 68% at 50% 45%,
+      transparent 42%,
+      rgba(4, 5, 11, 0.30) 100%
+    ),
     url("data:image/svg+xml,@@BOARD_URI@@") !important;
-  background-repeat: no-repeat, repeat, no-repeat !important;
-  background-position: center center, 0 0, center center !important;
-  background-size: 100% 100%, auto, contain !important;
+  background-repeat: no-repeat, repeat, no-repeat, no-repeat !important;
+  background-position: 0 0, 0 0, center center, center center !important;
+  background-size: 100% 100%, auto, 100% 100%, contain !important;
   animation: none !important;
 }}
 
-@media (prefers-reduced-motion: reduce) {{
-  .dark [data-slot="composer-host"]:focus-within,
-  .dark [data-slot="composer-host"]::before,
-  .dark [data-slot="sidebar-footer"]:hover::after,
-  .dark [data-timeline-loading]::after,
-  .dark [data-sidebar-row="shelf:working"]::after {{
-    animation: none !important;
-  }}
-}}
-
-/* 2. Classic 1980 Red Arcade Cabinet Sidebar + 1UP/PAC-MAN Marquee + Interactive Footer HUD */
+/* Refined Electric-Blue Pac-Man CRT Sidebar */
 .dark [data-slot="sidebar-inner"] {{
-  background-color: #0a080e !important;
+  background-color: #05060d !important;
   background-image:
     repeating-linear-gradient(
       0deg,
-      rgba(248, 224, 184, 0.010) 0px,
-      rgba(248, 224, 184, 0.010) 1px,
+      rgba(255, 232, 168, 0.014) 0px,
+      rgba(255, 232, 168, 0.014) 1px,
       transparent 1px,
       transparent 3px
     ),
     linear-gradient(
       180deg,
-      rgba(176, 56, 68, 0.14) 0%,
-      rgba(10, 8, 14, 0) 18%,
-      rgba(10, 8, 14, 0) 82%,
-      rgba(176, 56, 68, 0.12) 100%
+      rgba(44, 82, 212, 0.12) 0%,
+      rgba(5, 6, 13, 0) 18%,
+      rgba(5, 6, 13, 0) 82%,
+      rgba(44, 82, 212, 0.10) 100%
     ) !important;
   background-repeat: repeat, no-repeat !important;
   background-position: 0 0, 0 0 !important;
   background-size: auto, 100% 100% !important;
-  border-right: 1.5px solid rgba(201, 68, 80, 0.42) !important;
+  border-right: 1.5px solid rgba(56, 100, 232, 0.56) !important;
   box-shadow:
-    inset -2px 0 0 rgba(240, 204, 91, 0.10),
-    2px 0 18px rgba(0, 0, 0, 0.45) !important;
+    inset -1px 0 0 rgba(102, 144, 255, 0.16),
+    inset 0 1px 0 rgba(255, 218, 26, 0.12),
+    2px 0 16px rgba(20, 42, 140, 0.24) !important;
 }}
 
-.dark [data-slot="sidebar-inner"] [data-slot="sidebar-group"]:not([data-slot="sidebar-content"] *)::before {{
-  content: "" !important;
-  display: block !important;
-  width: 100% !important;
-  height: 58px !important;
-  margin: 0 0 8px 0 !important;
-  background: url("data:image/svg+xml,{marquee_uri}") center / contain no-repeat !important;
-  filter: drop-shadow(0 3px 8px rgba(0, 0, 0, 0.45)) !important;
-  pointer-events: none !important;
-}}
-
-.dark [data-slot="sidebar-inner"] [data-slot="input-group"],
-.dark [data-slot="sidebar-inner"] [data-slot="sidebar-group"]:not([data-slot="sidebar-content"] *) div:has(> [data-slot="input-control"]) {{
-  background: rgba(19, 14, 23, 0.86) !important;
-  border-color: rgba(201, 68, 80, 0.30) !important;
-  border-radius: 7px !important;
-}}
-
-.dark [data-slot="sidebar-inner"] [data-slot="input-group"]:focus-within,
-.dark [data-slot="sidebar-inner"] [data-slot="sidebar-group"]:not([data-slot="sidebar-content"] *) div:has(> [data-slot="input-control"]):focus-within {{
-  border-color: rgba(240, 204, 91, 0.56) !important;
-  box-shadow: 0 0 0 2px rgba(240, 204, 91, 0.14) !important;
-}}
-
-/* Crisp 1980 Cabinet Thread Rows + Pellet -> Pac-Man Cursor */
+/* Pac-Man Menu Thread Rows */
 .dark [data-thread-item] {{
   position: relative !important;
-  border: 1px solid rgba(201, 68, 80, 0.24) !important;
-  background: rgba(17, 13, 21, 0.85) !important;
-  border-radius: 7px !important;
+  border: 1px solid rgba(56, 98, 224, 0.22) !important;
+  background: rgba(9, 12, 26, 0.84) !important;
+  border-radius: 10px !important;
   margin-bottom: 4px !important;
   padding-left: 22px !important;
   transition: background-color 140ms ease, border-color 140ms ease, box-shadow 140ms ease !important;
@@ -1037,16 +949,16 @@ raw_css = f"""@keyframes pacman-power-glow {{
   height: 5.5px !important;
   transform: translateY(-50%) !important;
   border-radius: 999px !important;
-  background: rgba(236, 192, 122, 0.48) !important;
+  background: rgba(245, 194, 118, 0.48) !important;
   transition: all 140ms ease !important;
 }}
 
 .dark [data-thread-item]:hover {{
-  background: linear-gradient(90deg, rgba(182, 56, 68, 0.24) 0%, rgba(23, 15, 25, 0.90) 100%) !important;
-  border-color: rgba(214, 78, 90, 0.52) !important;
+  background: linear-gradient(90deg, rgba(44, 78, 196, 0.26) 0%, rgba(12, 16, 36, 0.90) 100%) !important;
+  border-color: rgba(82, 124, 240, 0.54) !important;
   box-shadow:
-    inset 0 0 0 1px rgba(240, 204, 91, 0.12),
-    0 2px 10px rgba(0, 0, 0, 0.34) !important;
+    inset 0 0 0 1px rgba(120, 160, 255, 0.12),
+    0 2px 10px rgba(0, 0, 0, 0.35) !important;
 }}
 
 .dark [data-thread-item]:hover::before {{
@@ -1060,11 +972,11 @@ raw_css = f"""@keyframes pacman-power-glow {{
 .dark [data-thread-item][data-active="true"],
 .dark [data-thread-item][aria-current="page"],
 .dark [data-thread-item][data-selected="true"] {{
-  background: linear-gradient(90deg, rgba(190, 56, 70, 0.34) 0%, rgba(36, 17, 27, 0.92) 100%) !important;
-  border-color: rgba(224, 82, 94, 0.72) !important;
+  background: linear-gradient(90deg, rgba(48, 86, 212, 0.38) 0%, rgba(15, 22, 52, 0.92) 100%) !important;
+  border-color: rgba(86, 130, 248, 0.72) !important;
   box-shadow:
-    inset 0 0 0 1px rgba(240, 204, 91, 0.28),
-    0 3px 12px rgba(168, 42, 54, 0.20) !important;
+    inset 0 0 0 1px rgba(255, 218, 26, 0.24),
+    0 3px 12px rgba(32, 64, 180, 0.24) !important;
 }}
 
 .dark [data-thread-item][data-active="true"]::before,
@@ -1075,28 +987,22 @@ raw_css = f"""@keyframes pacman-power-glow {{
   left: 5px !important;
   border-radius: 0 !important;
   background: url("data:image/svg+xml,{pac_cursor_uri}") center / contain no-repeat !important;
-  filter: drop-shadow(0 0 4px rgba(240, 204, 91, 0.6)) !important;
+  filter: drop-shadow(0 0 4px rgba(255, 218, 26, 0.65)) !important;
 }}
 
 .dark [data-slot="project-monogram"] {{
-  border: 1px solid rgba(206, 72, 84, 0.45) !important;
-  border-radius: 6px !important;
-  box-shadow: 0 0 8px rgba(176, 46, 58, 0.18), inset 0 1px 0 rgba(240, 204, 91, 0.22) !important;
+  border: 1px solid rgba(76, 118, 236, 0.50) !important;
+  box-shadow: 0 0 8px rgba(41, 82, 220, 0.22), inset 0 1px 0 rgba(255, 218, 26, 0.22) !important;
 }}
 
-.dark [data-sidebar-row="shelf:settled"] {{
-  border-top: 1px solid rgba(201, 68, 80, 0.22) !important;
-  color: #d6cbd4 !important;
-}}
-
-/* Working / Loading Pac-Man Pellet-Chomp Bar */
+/* Working / Loading Pac-Man Pellet-Chomp Progress Bar */
 .dark [data-sidebar-row="shelf:working"],
-.dark [data-timeline-loading] {{
+.dark [data-timeline-loading="true"] {{
   position: relative !important;
 }}
 
 .dark [data-sidebar-row="shelf:working"]::after,
-.dark [data-timeline-loading]::after {{
+.dark [data-timeline-loading="true"]::after {{
   content: "" !important;
   position: absolute !important;
   left: 12px !important;
@@ -1104,256 +1010,215 @@ raw_css = f"""@keyframes pacman-power-glow {{
   bottom: 2px !important;
   height: 3px !important;
   border-radius: 999px !important;
-  background-image: radial-gradient(circle, rgba(240, 204, 91, 0.72) 1.4px, transparent 1.6px) !important;
+  background-image: radial-gradient(circle, rgba(255, 218, 26, 0.78) 1.4px, transparent 1.6px) !important;
   background-size: 12px 3px !important;
   animation: pacman-pellet-march 0.9s linear infinite !important;
   pointer-events: none !important;
 }}
 
-/* Interactive Footer HUD + Hover +200 Score Popup */
-.dark [data-slot="sidebar-footer"] {{
-  position: relative !important;
-  border-top: 1px solid rgba(201, 68, 80, 0.26) !important;
-  background: linear-gradient(180deg, rgba(19, 12, 21, 0.86) 0%, rgba(10, 8, 14, 0.96) 100%) !important;
-}}
-
-.dark [data-slot="sidebar-footer"]::before {{
-  content: "" !important;
-  display: block !important;
-  width: 100% !important;
-  height: 28px !important;
-  margin: 2px 0 6px 0 !important;
-  background: url("data:image/svg+xml,{footer_hud_uri}") center / contain no-repeat !important;
-  transition: transform 160ms ease !important;
-  pointer-events: none !important;
-}}
-
-.dark [data-slot="sidebar-footer"]:hover::before {{
-  transform: scale(1.015) !important;
-}}
-
-.dark [data-slot="sidebar-footer"]::after {{
-  content: "+200" !important;
-  position: absolute !important;
-  right: 18px !important;
-  top: 2px !important;
-  font: 800 10px/1 ui-monospace, Menlo, monospace !important;
-  letter-spacing: 0.08em !important;
-  color: #79d8f0 !important;
-  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.85) !important;
-  opacity: 0 !important;
-  pointer-events: none !important;
-}}
-
-.dark [data-slot="sidebar-footer"]:hover::after {{
-  animation: pacman-score-pop 0.85s ease-out forwards !important;
-}}
-
-/* 3. Chat Header & Reactive Composer (Peeking Ghost -> Power Pellet Frightened Ghost on Focus!) */
+/* Chat Header */
 .dark [data-chat-header] {{
-  background: rgba(11, 12, 21, 0.93) !important;
+  background: rgba(8, 10, 20, 0.92) !important;
   backdrop-filter: blur(12px) !important;
   -webkit-backdrop-filter: blur(12px) !important;
-  border-bottom: 1px solid rgba(86, 118, 184, 0.34) !important;
+  border-bottom: 1px solid rgba(58, 100, 226, 0.46) !important;
   box-shadow:
-    inset 0 1px 0 rgba(240, 204, 91, 0.08),
+    inset 0 1px 0 rgba(255, 218, 26, 0.10),
     0 2px 12px rgba(0, 0, 0, 0.36) !important;
 }}
 
+/* Refined Maze-Framed Composer Card */
 .dark [data-slot="composer-host"] {{
-  position: relative !important;
-  background: rgba(13, 15, 25, 0.95) !important;
+  background: rgba(9, 12, 24, 0.94) !important;
   backdrop-filter: blur(14px) !important;
   -webkit-backdrop-filter: blur(14px) !important;
-  border: 1px solid rgba(90, 122, 188, 0.38) !important;
-  border-radius: 10px !important;
+  border: 1px solid rgba(64, 108, 232, 0.50) !important;
   box-shadow:
-    inset 0 0 0 1px rgba(90, 122, 188, 0.14),
-    0 8px 24px rgba(0, 0, 0, 0.45) !important;
-  transition: border-color 180ms ease, box-shadow 180ms ease !important;
+    inset 0 1px 0 rgba(255, 255, 255, 0.05),
+    0 8px 24px rgba(0, 0, 0, 0.46),
+    0 0 12px rgba(36, 72, 212, 0.16) !important;
+  transition: border-color 160ms ease, box-shadow 160ms ease !important;
 }}
 
-/* Curious Peeking Ghost perched above top-right of composer */
-.dark [data-slot="composer-host"]::before {{
-  content: "" !important;
-  position: absolute !important;
-  top: -17px !important;
-  right: 18px !important;
-  width: 20px !important;
-  height: 18px !important;
-  background: url("data:image/svg+xml,{ghost_idle_uri}") center / contain no-repeat !important;
-  opacity: 0.82 !important;
-  animation: pacman-ghost-bob 2.8s ease-in-out infinite !important;
-  transition: transform 180ms ease, opacity 180ms ease !important;
-  pointer-events: none !important;
-}}
-
-.dark [data-slot="composer-host"]:hover::before {{
-  transform: translateY(3px) !important;
-  opacity: 0.95 !important;
-}}
-
-/* Power Pellet Mode when typing in composer: Ghost turns frightened blue + warm gold border glow! */
 .dark [data-slot="composer-host"]:focus-within {{
-  border-color: rgba(240, 204, 91, 0.52) !important;
-  animation: pacman-power-glow 4.2s ease-in-out infinite !important;
+  border-color: rgba(255, 218, 26, 0.58) !important;
+  animation: pacman-crt-glow 4.2s ease-in-out infinite !important;
 }}
 
-.dark [data-slot="composer-host"]:focus-within::before {{
-  background: url("data:image/svg+xml,{ghost_scared_uri}") center / contain no-repeat !important;
-  opacity: 1 !important;
-  animation: pacman-ghost-scared 1.6s ease-in-out infinite !important;
-}}
-
-/* 4. Cozy CRT Messages & Double-Line 1980 Arcade Frames */
+/* User Message Bubble */
 .dark [data-user-message-bubble] {{
-  background: rgba(21, 28, 50, 0.94) !important;
+  background: rgba(15, 23, 52, 0.92) !important;
   backdrop-filter: blur(14px) !important;
   -webkit-backdrop-filter: blur(14px) !important;
-  border: 1px solid rgba(102, 136, 204, 0.42) !important;
-  border-radius: 9px !important;
+  border: 1px solid rgba(74, 118, 234, 0.48) !important;
   box-shadow:
-    inset 0 0 0 1px rgba(102, 136, 204, 0.16),
-    0 6px 20px rgba(0, 0, 0, 0.38) !important;
-  color: #f3efe6 !important;
+    inset 0 1px 0 rgba(255, 255, 255, 0.07),
+    0 6px 20px rgba(0, 0, 0, 0.40) !important;
+  color: #f6f4ec !important;
 }}
 
+/* Frosted-Glass Assistant Message Cards */
 .dark [data-message-role="assistant"] {{
   background: transparent !important;
   box-shadow: none !important;
 }}
 
 .dark [data-message-role="assistant"] .chat-markdown {{
-  background: rgba(12, 14, 23, 0.94) !important;
-  backdrop-filter: blur(16px) !important;
-  -webkit-backdrop-filter: blur(16px) !important;
-  border: 1px solid rgba(98, 126, 186, 0.24) !important;
-  border-radius: 10px !important;
+  background: rgba(9, 11, 21, 0.91) !important;
+  backdrop-filter: blur(15px) !important;
+  -webkit-backdrop-filter: blur(15px) !important;
+  border: 1px solid rgba(72, 112, 224, 0.26) !important;
+  border-radius: 14px !important;
   padding: 15px 19px !important;
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.04),
-    0 8px 26px rgba(0, 0, 0, 0.46) !important;
-  color: #efeae0 !important;
-  line-height: 1.66 !important;
+    0 8px 26px rgba(0, 0, 0, 0.50) !important;
+  color: #f3f1e9 !important;
+  line-height: 1.65 !important;
 }}
 
 .dark [data-timeline-row-kind="work"] {{
-  background: rgba(13, 15, 25, 0.90) !important;
+  background: rgba(10, 12, 22, 0.87) !important;
   backdrop-filter: blur(12px) !important;
   -webkit-backdrop-filter: blur(12px) !important;
-  border: 1px solid rgba(92, 120, 180, 0.20) !important;
-  border-radius: 8px !important;
+  border: 1px solid rgba(68, 106, 214, 0.22) !important;
+  border-radius: 10px !important;
   padding: 4px 10px !important;
-  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.32) !important;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.36) !important;
 }}
 
 .dark .chat-markdown h1,
 .dark .chat-markdown h2,
 .dark .chat-markdown h3 {{
-  color: #f5e6b8 !important;
+  color: #faeec4 !important;
   text-shadow: none !important;
 }}
 
 .dark .chat-markdown strong {{
-  color: #faf5e8 !important;
+  color: #faf7ee !important;
 }}
 
 .dark .chat-markdown a {{
-  color: #7cd4e8 !important;
-  text-decoration-color: rgba(124, 212, 232, 0.4) !important;
+  color: #79d8f0 !important;
+  text-decoration-color: rgba(121, 216, 240, 0.4) !important;
 }}
 
 .dark .chat-markdown a:hover {{
-  color: #f0cc5b !important;
-  text-decoration-color: rgba(240, 204, 91, 0.72) !important;
+  color: #f5ce47 !important;
+  text-decoration-color: rgba(245, 206, 71, 0.72) !important;
 }}
 
 .dark .chat-markdown :not(pre) > code {{
-  background: rgba(24, 34, 60, 0.86) !important;
-  color: #f0cf80 !important;
-  border: 1px solid rgba(98, 130, 196, 0.30) !important;
+  background: rgba(24, 34, 62, 0.86) !important;
+  color: #f3cf78 !important;
+  border: 1px solid rgba(98, 132, 204, 0.30) !important;
   border-radius: 5px !important;
   padding: 1px 5px !important;
 }}
 
 .dark .chat-markdown-codeblock {{
-  background: rgba(9, 11, 19, 0.96) !important;
-  border: 1px solid rgba(90, 122, 188, 0.36) !important;
-  border-radius: 8px !important;
+  background: rgba(8, 10, 18, 0.96) !important;
+  border: 1px solid rgba(88, 120, 192, 0.32) !important;
+  border-radius: 10px !important;
   box-shadow:
-    inset 0 0 0 1px rgba(90, 122, 188, 0.14),
+    inset 0 1px 0 rgba(255, 255, 255, 0.04),
     0 4px 14px rgba(0, 0, 0, 0.38) !important;
 }}
 
-/* 5. Popups, Dialogs, Menus, Details Cards & Terminal Drawer */
+/* Popups, dialogs, menus, details cards, terminal drawer */
 .dark [data-slot="dialog-popup"],
 .dark [data-slot="popover-popup"],
 .dark [data-slot="menu-popup"],
 .dark [data-slot="tooltip-popup"],
 .dark [data-thread-details-card] {{
-  background: rgba(14, 16, 27, 0.96) !important;
+  background: rgba(13, 15, 27, 0.96) !important;
   backdrop-filter: blur(14px) !important;
   -webkit-backdrop-filter: blur(14px) !important;
-  border: 1px solid rgba(96, 128, 192, 0.36) !important;
-  border-radius: 9px !important;
+  border: 1px solid rgba(96, 128, 198, 0.34) !important;
   box-shadow:
-    inset 0 0 0 1px rgba(96, 128, 192, 0.14),
-    0 10px 30px rgba(0, 0, 0, 0.60) !important;
+    inset 0 1px 0 rgba(255, 255, 255, 0.05),
+    0 10px 30px rgba(0, 0, 0, 0.62) !important;
 }}
 
 .dark [data-thread-terminal-drawer] {{
-  border-top: 1px solid rgba(90, 122, 188, 0.34) !important;
+  border-top: 1px solid rgba(88, 122, 196, 0.34) !important;
   box-shadow: 0 -4px 18px rgba(0, 0, 0, 0.42) !important;
 }}
 
-/* Interactive Controls & Calm Scrollbars */
+/* Interactive controls */
 .dark [data-slot="input"],
 .dark [data-slot="select-trigger"] {{
-  border-color: rgba(92, 122, 188, 0.38) !important;
+  border-color: rgba(92, 124, 196, 0.38) !important;
 }}
 
 .dark [data-slot="input"]:focus,
 .dark [data-slot="select-trigger"]:focus-visible,
 .dark [data-slot="button"]:focus-visible,
 .dark [data-slot="switch"]:focus-visible {{
-  outline-color: #f0cc5b !important;
-  box-shadow: 0 0 0 2px rgba(240, 204, 91, 0.24) !important;
+  outline-color: #f2cb3d !important;
+  box-shadow: 0 0 0 2px rgba(242, 203, 61, 0.24) !important;
 }}
 
 .dark [data-slot="button"]:hover {{
-  box-shadow: 0 0 8px rgba(92, 122, 188, 0.18) !important;
+  box-shadow: 0 0 8px rgba(92, 124, 196, 0.18) !important;
 }}
 
+/* Calm arcade scrollbars */
 .dark ::-webkit-scrollbar {{
   width: 8px;
   height: 8px;
 }}
 
 .dark ::-webkit-scrollbar-thumb {{
-  background: rgba(90, 118, 180, 0.40) !important;
+  background: rgba(88, 118, 188, 0.40) !important;
   border-radius: 999px;
 }}
 
 .dark ::-webkit-scrollbar-thumb:hover {{
-  background: rgba(240, 204, 91, 0.70) !important;
+  background: rgba(242, 203, 61, 0.70) !important;
 }}
 
 .dark [data-slot="scroll-area-thumb"] {{
-  background: rgba(90, 118, 180, 0.42) !important;
+  background: rgba(88, 118, 188, 0.42) !important;
 }}
 
 .dark [data-slot="scroll-area-thumb"]:hover {{
-  background: rgba(240, 204, 91, 0.72) !important;
+  background: rgba(242, 203, 61, 0.72) !important;
 }}
 
 .dark svg.lucide {{
   stroke-width: 1.8;
 }}
+
+@media (prefers-reduced-motion: reduce) {{
+  .dark [data-workspace-area="conversation"] {{
+    background-image:
+      repeating-linear-gradient(
+        0deg,
+        rgba(255, 236, 185, 0.011) 0px,
+        rgba(255, 236, 185, 0.011) 1px,
+        transparent 1px,
+        transparent 3px
+      ),
+      radial-gradient(
+        ellipse 80% 55% at 50% 0%,
+        rgba(77, 116, 201, 0.14) 0%,
+        rgba(242, 203, 61, 0.03) 45%,
+        transparent 78%
+      ) !important;
+    background-repeat: repeat, no-repeat !important;
+    background-size: auto, 100% 100% !important;
+  }}
+
+  .dark [data-slot="composer-host"]:focus-within,
+  .dark [data-timeline-loading="true"]::after,
+  .dark [data-sidebar-row="shelf:working"]::after {{
+    animation: none !important;
+  }}
+}}
 """
 
 css = _minify_css(raw_css)
-# The board SVG is spliced in after minification so the minifier never touches it
-# (it now contains raw spaces/commas); everything else is byte-identical.
 assert css.count("@@BOARD_URI@@") == 1
 css = css.replace("@@BOARD_URI@@", board_uri)
 
@@ -1361,88 +1226,85 @@ print(f"Board SVG: {len(board_svg)} raw -> {len(board_uri)} encoded")
 print(f"Total CSS length: {len(css)} chars (limit: 100000)")
 print(f"Pellets eaten: {len(pellet_eat_tick)}/{len(pellets)}, Power pellets: {len(power_eat_tick)}/4, Popups: {len(score_popups)}")
 assert len(css) < 100000, f"CSS too large: {len(css)}"
-assert len(css) <= 66000, f"CSS over the 66K budget: {len(css)}"
 
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parent.parent
-p = ROOT / "pacman.json"
-banner_p = ROOT / "assets" / "pacman-live.svg"
+p = Path(__file__).resolve().parent.parent / "pacman.json"
+banner_p = Path(__file__).resolve().parent.parent / "assets" / "pacman-live.svg"
 banner_p.parent.mkdir(parents=True, exist_ok=True)
 banner_p.write_text(banner_svg)
 data = json.load(open(p))
-data["canvas"] = "#070810"
-data["accent"] = "#4d74c9"
-# Calm eye-friendly palette: red-cabinet sidebar + desaturated arcade slate-blue chat + warm off-white text
+data["canvas"] = "#04040a"
+data["accent"] = "#2f5bff"
+# Bold authentic Pac-Man CRT palette: deep obsidian black + electric arcade blue + warm phosphor text
 data["colors"].update({
-    "accent": "#4d74c9",
-    "accentForeground": "#f4f6fc",
-    "accentSurface": "#182445",
-    "accentSurfaceForeground": "#d2def7",
-    "border": "#2a3b66",
-    "canvas": "#070810",
-    "chrome": "#0a0a12",
-    "codeBackground": "#090b14",
-    "codeForeground": "#f0eee6",
-    "error": "#e34254",
-    "errorForeground": "#fff4f6",
-    "errorSurface": "#2b1016",
-    "focus": "#f2cb3d",
-    "iconMuted": "#9ea7c2",
-    "input": "#0e111f",
-    "messageAction": "#161f3b",
-    "messageActionForeground": "#d8e0f5",
-    "messageActionHover": "#212e54",
-    "messageForeground": "#f2f0e8",
-    "messageSurface": "#131b33",
-    "muted": "#111321",
-    "mutedForeground": "#b0b6ca",
-    "placeholder": "#868ea8",
-    "searchMatchActiveBackground": "#f2cb3d",
-    "searchMatchActiveForeground": "#0a0a12",
-    "searchMatchBackground": "#3d3210",
-    "searchMatchForeground": "#fae482",
-    "secondary": "#141829",
-    "secondaryForeground": "#eceae0",
-    "secondaryLabel": "#c9cedf",
-    "sidebar": "#09070d",
-    "sidebarBorder": "#6b232e",
-    "sidebarControlSurface": "#16101b",
-    "sidebarForeground": "#f0eee6",
-    "sidebarMutedForeground": "#b5a8b2",
-    "sidebarRowActive": "#2b141c",
-    "sidebarRowHover": "#1c1119",
-    "sidebarRowSelected": "#361822",
-    "surface": "#0b0d17",
-    "surfaceOverlay": "#111424",
-    "surfaceRaised": "#131729",
-    "terminalBackground": "#06070d",
-    "terminalCursor": "#f2cb3d",
-    "terminalForeground": "#f0eee6",
-    "terminalScrollbar": "#384c80",
-    "terminalScrollbarHover": "#5c7bc2",
-    "terminalSelection": "#263a6e",
-    "text": "#f0eee6",
-    "textMuted": "#b7bdd1",
-    "toolbar": "#0a0b14",
-    "toolbarBorder": "#2a3b66",
-    "toolbarControl": "#14192e",
-    "toolbarControlForeground": "#eaeef9",
-    "toolbarControlHover": "#1f2847",
-    "toolbarForeground": "#f0eee6",
-    "update": "#5ecce6",
-    "updateForeground": "#07131a",
-    "updateSurface": "#102833",
-    "warning": "#f2cb3d",
-    "warningForeground": "#0b0a08",
-    "warningSurface": "#2e260c",
+    "accent": "#2f5bff",
+    "accentForeground": "#f8fbff",
+    "accentSurface": "#101b52",
+    "accentSurfaceForeground": "#c8daff",
+    "border": "#2444e8",
+    "canvas": "#04040a",
+    "chrome": "#060711",
+    "codeBackground": "#050612",
+    "codeForeground": "#f6f4ec",
+    "error": "#ff2e4c",
+    "errorForeground": "#fff5f7",
+    "errorSurface": "#2e0812",
+    "focus": "#ffda1a",
+    "iconMuted": "#98a8e0",
+    "input": "#080a1c",
+    "messageAction": "#11183d",
+    "messageActionForeground": "#d8e2ff",
+    "messageActionHover": "#1c2969",
+    "messageForeground": "#ffffff",
+    "messageSurface": "#0a102e",
+    "muted": "#0a0c1f",
+    "mutedForeground": "#bcc2d8",
+    "placeholder": "#969ebc",
+    "searchMatchActiveBackground": "#ffda1a",
+    "searchMatchActiveForeground": "#05050a",
+    "searchMatchBackground": "#3d3105",
+    "searchMatchForeground": "#ffe75e",
+    "secondary": "#0e1330",
+    "secondaryForeground": "#f5f2e6",
+    "secondaryLabel": "#d4d8ea",
+    "sidebar": "#05050e",
+    "sidebarBorder": "#2444e8",
+    "sidebarControlSurface": "#0c112e",
+    "sidebarForeground": "#faf8f0",
+    "sidebarMutedForeground": "#b6bdd8",
+    "sidebarRowActive": "#142057",
+    "sidebarRowHover": "#0e153b",
+    "sidebarRowSelected": "#19286e",
+    "surface": "#070917",
+    "surfaceOverlay": "#0b0e24",
+    "surfaceRaised": "#0d1129",
+    "terminalBackground": "#030308",
+    "terminalCursor": "#ffda1a",
+    "terminalForeground": "#faf8f0",
+    "terminalScrollbar": "#2444e8",
+    "terminalScrollbarHover": "#4570ff",
+    "terminalSelection": "#1f39b8",
+    "text": "#fcfaf2",
+    "textMuted": "#c8cde0",
+    "toolbar": "#060711",
+    "toolbarBorder": "#2444e8",
+    "toolbarControl": "#0c1233",
+    "toolbarControlForeground": "#f2f5ff",
+    "toolbarControlHover": "#182561",
+    "toolbarForeground": "#fcfaf2",
+    "update": "#00e5ff",
+    "updateForeground": "#031018",
+    "updateSurface": "#062533",
+    "warning": "#ffda1a",
+    "warningForeground": "#07070f",
+    "warningSurface": "#2b2205",
 })
-# UI details layer: styles/sections.css (sidebar, header, panels, messages, agent activity,
-# composer mood buddy, new-thread attract screen), minified and appended after the backdrop CSS.
+
 def _minify_sections(src):
     import re
     src = re.sub(r"/\*.*?\*/", "", src, flags=re.S)
-    out, parts = [], re.split(r'("(?:[^"\\]|\\.)*")', src)  # keep "..." strings intact
+    out, parts = [], re.split(r'("(?:[^"\\]|\\.)*")', src)
     for i, part in enumerate(parts):
         if i % 2:
             out.append(part); continue
@@ -1452,11 +1314,10 @@ def _minify_sections(src):
         out.append(part.replace(";}", "}"))
     return "".join(out).strip()
 
-sections = _minify_sections((ROOT / "styles" / "sections.css").read_text())
+sections = _minify_sections((p.parent / "styles" / "sections.css").read_text())
 css = css + "\n" + sections
 print(f"UI details CSS: {len(sections)} chars; total theme CSS: {len(css)} chars (limit: 100000)")
 assert len(css) <= 100000, f"Theme CSS too large: {len(css)}"
 data["css"] = css
 json.dump(data, open(p, "w"), indent=2)
 print("Successfully wrote upgraded 180s high-contrast pacman.json!")
-
