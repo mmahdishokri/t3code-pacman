@@ -995,14 +995,12 @@ raw_css = f"""@keyframes pacman-crt-glow {{
   box-shadow: 0 0 8px rgba(41, 82, 220, 0.22), inset 0 1px 0 rgba(255, 218, 26, 0.22) !important;
 }}
 
-/* Working / Loading Pac-Man Pellet-Chomp Progress Bar */
-.dark [data-sidebar-row="shelf:working"],
-.dark [data-timeline-loading="true"] {{
+/* Working Shelf Pac-Man Pellet-Chomp Progress Bar */
+.dark [data-sidebar-row="shelf:working"] {{
   position: relative !important;
 }}
 
-.dark [data-sidebar-row="shelf:working"]::after,
-.dark [data-timeline-loading="true"]::after {{
+.dark [data-sidebar-row="shelf:working"]::after {{
   content: "" !important;
   position: absolute !important;
   left: 12px !important;
@@ -1211,7 +1209,6 @@ raw_css = f"""@keyframes pacman-crt-glow {{
   }}
 
   .dark [data-slot="composer-host"]:focus-within,
-  .dark [data-timeline-loading="true"]::after,
   .dark [data-sidebar-row="shelf:working"]::after {{
     animation: none !important;
   }}
