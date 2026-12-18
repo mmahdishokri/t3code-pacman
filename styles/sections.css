@@ -37,11 +37,8 @@
 .dark [data-sidebar] input::placeholder,
 .dark [data-sidebar] [data-sidebar-row^="shelf:"],
 .dark [data-thread-item] [data-testid=sidebar-row-card]>div>div:first-child>span,
-.dark [data-slot=sidebar-footer]>div:first-child:empty,
 .dark [data-thread-item]::after,
-.dark [data-chat-header]::before,
 :is([data-thread-details-unit] h3,[data-settings-page-scroll] h2),
-[data-message-role=user]:has([data-user-message-bubble])>div::before,
 .chat-markdown-codeblock-header>span:first-child,
 [data-timeline-row-kind=turn-fold] button>span::after,
 [data-timeline-row-kind=working] div>span,
@@ -49,19 +46,17 @@
  font:800 10px/1.3 var(--pm-m)!important;letter-spacing:.16em!important;text-transform:uppercase}
 
 /* ---------- 2. SIDEBAR ---------- */
-/* search: Pac-Man is the magnifier, chomps while focused; arcade placeholder */
-.dark [data-sidebar] svg.lucide-search{stroke:#0000!important;background:var(--pm-pc);border-radius:50%;scale:.85}
-.dark [data-sidebar] :focus-within>svg.lucide-search{background:var(--pm-pac);border-radius:0;scale:1}
 .dark [data-sidebar] input::placeholder{color:#ffb8ae8c}
 
-/* shelf headers: WORKING = Pac-Man, SETTLED = eaten ghost's eyes going home; count = white score */
+/* shelf headers: WORKING uses the marching pellet bar (no duplicate Pac-Man icon), SETTLED = eaten ghost's eyes */
 .dark [data-sidebar] [data-sidebar-row^="shelf:"]{border-top:0!important;color:var(--pm-y)!important}
-.dark [data-sidebar] [data-sidebar-row^="shelf:"]::before{content:"";width:12px;height:12px;flex:none;background:var(--pm-pc);border-radius:50%}
 .dark [data-sidebar] [data-sidebar-row="shelf:settled"]{color:var(--pm-p)!important}
-.dark [data-sidebar] [data-sidebar-row="shelf:settled"]::before{background:var(--pm-ey) center/contain;border-radius:0}
+.dark [data-sidebar] [data-sidebar-row="shelf:settled"]::before{content:"";width:12px;height:12px;flex:none;background:var(--pm-ey) center/contain;border-radius:0}
 .dark [data-sidebar] [data-sidebar-row^="shelf:"]>span:nth-child(3){color:#fff}
-/* maze wall between shelves */
-.dark [data-sidebar] :is([data-testid=sidebar-working-header],[data-testid=sidebar-settled-header]){border-top:3px double #4566ff99;margin:6px 0 4px;padding-top:2px}
+/* maze wall between shelves + pin Settled to the bottom of the sidebar */
+.dark [data-sidebar] [data-testid=sidebar-working-header]{border-top:3px double #4566ff99;margin:6px 0 4px;padding-top:2px}
+.dark [data-sidebar] [data-testid=sidebar-settled-header]{border-top:3px double #4566ff99;margin-top:auto!important;margin-bottom:4px;padding-top:4px}
+.dark [data-sidebar] :has(>[data-testid=sidebar-settled-header]){margin-top:auto!important}
 
 /* rows: the li is the card; gutter dot = square pellet */
 .dark [data-thread-item] [data-testid=sidebar-row-card]{background:0 0!important}
@@ -74,17 +69,17 @@
 .dark [data-thread-item]:nth-child(4n+3 of [data-thread-item])::after{content:"1600";left:1px}
 /* selected row = PLAYER ONE (theme matched li[aria-current]; it sits on the inner card).
    A still Pac-Man here: a chomping one would double up with the Working icon. */
-.dark [data-thread-item]:has([aria-current=page]){background:linear-gradient(90deg,#ffd21f21,#24111beb 45%)!important;border-color:#ffd21f8c!important;box-shadow:inset 3px 0 var(--pm-y),0 0 12px #ffd21f1f!important}
+.dark [data-thread-item]:has([aria-current=page]){background:linear-gradient(90deg,#ffd21f1c,#0f1738eb 45%)!important;border-color:#ffd21f8c!important;box-shadow:inset 3px 0 var(--pm-y),0 0 12px #ffd21f1f!important}
 .dark [data-thread-item]:has([aria-current=page])::before{width:13px!important;height:13px!important;left:5px!important;background:var(--pm-ps) center/contain!important;border-radius:0!important}
 
 /* status label (top-right) + status icons */
 .dark [data-thread-item] [data-testid=sidebar-row-card]>div>div:first-child>span{letter-spacing:.08em!important;color:var(--pm-p)}
-.dark [data-thread-item] :is(.lucide-circle-dashed,.lucide-loader-circle,.lucide-circle-dot-dashed,.lucide-circle-check){width:14px!important;height:14px!important;stroke:#0000!important;animation:none!important;background:var(--pm-pac)}
+.dark [data-thread-item] :is(.lucide-circle-dashed,.lucide-loader-circle,.lucide-circle-dot-dashed,.lucide-message-circle-question,.lucide-message-circle-question-mark,.lucide-circle-help,.lucide-help-circle,.lucide-circle-check){width:14px!important;height:14px!important;stroke:#0000!important;animation:none!important;background:var(--pm-pac)}
 .dark [data-thread-item] span:has(>:is(.lucide-circle-dashed,.lucide-loader-circle)){color:var(--pm-y)!important}
 .dark [data-thread-item] span:has(>.lucide-circle-check){color:var(--pm-p)!important}
-/* Waiting = frightened ghost (blue, peach face), flashes white */
-.dark [data-thread-item] .lucide-circle-dot-dashed{background:var(--pm-fr),var(--pm-f);mask:var(--pm-gm)}
-.dark [data-thread-item] span:has(>.lucide-circle-dot-dashed){color:var(--pm-l)!important}
+/* Waiting / Input needed = frightened ghost (blue, peach face), flashes white */
+.dark [data-thread-item] :is(.lucide-circle-dot-dashed,.lucide-message-circle-question,.lucide-message-circle-question-mark,.lucide-circle-help,.lucide-help-circle){background:var(--pm-fr),var(--pm-f);mask:var(--pm-gm)}
+.dark [data-thread-item] span:has(>:is(.lucide-circle-dot-dashed,.lucide-message-circle-question,.lucide-message-circle-question-mark,.lucide-circle-help,.lucide-help-circle)){color:var(--pm-l)!important}
 /* Done = cherry (bonus fruit) */
 .dark [data-thread-item] .lucide-circle-check{background:var(--pm-ch)}
 /* project icon = ghost in the project's colour; subagents = Pinky; pin = power pellet; PR = cyan score */
@@ -108,24 +103,14 @@
 /* scrollbars: thin maze-blue rails (sidebar + timeline) */
 .dark [data-sidebar] [data-slot=scroll-area-viewport],.messages-timeline-scroll{scrollbar-width:thin!important;scrollbar-color:#4566ff73 #0000!important}
 
-/* footer: PLAYER ONE over the lives/READY! HUD */
-.dark [data-slot=sidebar-footer]>div:first-child:empty{display:block!important;order:-1;text-align:center;letter-spacing:.24em!important;color:#00e8ffcc}
-.dark [data-slot=sidebar-footer]>div:first-child:empty::before{content:"PLAYER ONE"}
-.dark [data-sidebar] [data-slot=sidebar-menu]{position:relative}
-/* QA: hide it when the app adds any other footer button (e.g. the update/restart icon sat under the label) */
-.dark [data-slot=sidebar-footer] [data-slot=sidebar-menu]:has(svg:not(.lucide-settings,.lucide-git-pull-request-arrow,.lucide-circle-dot,.lucide-chart-no-axes-column))::after{display:none}
+/* sidebar footer icons: clean electric-blue -> yellow hover (no PLAYER ONE or HUD pushing Settled up) */
 .dark [data-sidebar] [data-sidebar=menu-button] svg{color:var(--pm-l)!important}
 .dark [data-sidebar] [data-sidebar=menu-button]:hover svg{color:var(--pm-y)!important}
 .dark [data-sidebar] [data-sidebar=menu-button]:hover{background:#ffd21f14!important;box-shadow:inset 0 0 0 1px #ffd21f4d}
 
 /* ---------- 3. CHROME: header, details panel, overlays, settings ---------- */
-/* header = arcade score bar: double maze wall + HIGH SCORE over the level-fruit row */
+/* header: clean double maze wall (no HIGH SCORE / fruit row clutter) */
 .dark [data-chat-header]{border-bottom:var(--pm-dw)!important}
-@media (min-width:1200px){
- .dark [data-chat-header]::before{content:"HIGH SCORE";position:absolute;left:50%;top:8px;translate:-50%;font-size:9px!important;color:#f4f4ff;pointer-events:none}
- .dark [data-chat-header]::after{content:"";position:absolute;left:50%;top:22px;width:91px;height:14px;translate:-50%;pointer-events:none;background:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 104 16'><path d='M5 10Q7 4 12 2M11 10Q11 5 12 2' fill='none' stroke='%23c98a3c' stroke-width='1.3'/><circle cx='4.6' cy='11.2' r='3.3' fill='%23f23'/><circle cx='11' cy='11.8' r='3.3' fill='%23d12'/><path d='M30 15Q24 10 24.6 6.2Q25 4 30 4.2Q35 4 35.4 6.2Q36 10 30 15Z' fill='%23f23'/><path d='M26.5 4.4L30 2.6l3.5 1.8L30 5.6z' fill='%233d6'/><path d='M27 7h1v1h-1zm4.5.5h1v1h-1zM29 10h1v1h-1z' fill='%23fff'/><circle cx='52' cy='9.3' r='5.6' fill='%23fa3'/><path d='M52 4Q53 2 56 2.4Q54.6 4.6 52 4z' fill='%233d6'/><path d='M74 5.2Q69 3 68.6 8.6Q69 14.6 74 14Q79 14.6 79.4 8.6Q79 3 74 5.2z' fill='%23f23'/><path d='M74 5.2Q74.3 3 75.6 1.8' stroke='%23c98a3c'/><ellipse cx='96' cy='9' rx='5.4' ry='5.8' fill='%235d6'/><path d='M96 3.4v11.4M93 4.4Q91.6 9 93 13.6M99 4.4Q100.4 9 99 13.6' stroke='%23184' fill='none'/></svg>") center/contain no-repeat}
- [data-chat-header] nav{max-width:calc(50% - 90px)}
-}
 /* breadcrumb "/" = pellet; layout toggles: ON = lit yellow with a power pellet under it */
 [data-chat-header] li[aria-hidden] span{font-size:0;padding:0!important;width:4px;height:4px;background:var(--pm-p);box-shadow:0 0 4px var(--pm-p)}
 [data-chat-header] svg.lucide-folder-code{color:var(--pm-l)}
@@ -153,10 +138,9 @@
 [data-slot=menu-separator]{background:var(--pm-dots) 0 50%/8px 3px repeat-x!important;height:3px!important}
 /* tooltips = cyan score pop-up */
 .dark [data-slot=tooltip-popup]{background:#05071a!important;border:1px solid #00e8ff80!important;border-radius:5px!important;color:#cff!important;font:500 11.5px/16px var(--pm-m)!important}
-/* toasts = READY! banner */
+/* toasts = clean double maze-wall banner (no Pac-Man inside error/warning toasts!) */
 .dark [data-slot=toast-viewport]>*{border:var(--pm-dw)!important}
 [data-slot=toast-title]{color:var(--pm-y)!important;font-family:var(--pm-m)!important}
-[data-slot=toast-title]::before{content:"";display:inline-block;width:11px;height:11px;margin-inline-end:6px;border-radius:50%;background:var(--pm-pc)}
 
 /* settings: maze boxes; switch OFF = pellet lane, ON = Pac-Man ate it (frightened-blue lane) */
 [data-slot=settings-group]{border:4px double var(--pm-fw)!important}
@@ -167,31 +151,22 @@
 .dark [data-settings-page-scroll] :is([data-slot=select-trigger],[data-slot=input]){border-color:var(--pm-fw)!important;background-color:#070a1cb3!important}
 
 /* ---------- 4. MESSAGES ---------- */
-/* QA: text surfaces are fully opaque. At .90-.95 alpha the drifting maze ghosts/Pac-Man showed
-   through (blurred) right behind message text; the blur is then useless, so drop it too. */
-.dark [data-message-role=assistant] .chat-markdown{background:#0c0e17!important}
-.dark [data-user-message-bubble]{background:#151c32!important}
-.dark [data-slot=composer-host],.dark [data-timeline-row-kind=work],.dark [data-thread-queue] li>div:first-child{background:#0d0f19!important}
-.dark :is([data-message-role=assistant] .chat-markdown,[data-user-message-bubble],[data-slot=composer-host],[data-timeline-row-kind=work]){backdrop-filter:none!important}
-/* user bubble = PLAYER ONE: red 1UP tag with a tiny Pac-Man, warm yellow edge */
-[data-message-role=user]:has([data-user-message-bubble])>div::before{content:"1UP";align-self:flex-end;margin:0 6px 1px;padding-inline-start:15px;background:var(--pm-ps) 0 50%/10px no-repeat;font-size:9.5px!important;color:var(--pm-r)}
+/* Keep translucent frosted-glass cards from base theme so the live maze softly shows behind chat */
+/* user bubble: warm yellow edge (no 1UP label above user messages) */
 .dark [data-user-message-bubble]{border-color:#ffd21f47!important;box-shadow:inset -2px 0 #ffd21f99,0 6px 20px #0006!important}
-/* assistant card = maze wall (outer blue line, dark gap, faint inner line).
+/* assistant card = translucent frosted maze wall (outer blue line, subtle inner line).
    Pinky walks onto the bottom wall only while you hover the message (one ghost at a time). */
-.dark [data-message-role=assistant] .chat-markdown{position:relative;border-color:#4566ff80!important;box-shadow:inset 0 0 0 3px #0c0e17f0,inset 0 0 0 4px #4566ff33,0 8px 26px #0006!important}
+.dark [data-message-role=assistant] .chat-markdown{position:relative;border-color:#4566ff75!important;box-shadow:inset 0 0 0 3px rgba(9,11,21,0.55),inset 0 0 0 4px #4566ff33,0 8px 26px #0006!important}
 [data-message-role=assistant] .chat-markdown::before,.chat-markdown hr::after{content:"";position:absolute;width:18px;height:18px;pointer-events:none;background:var(--pm-ey),var(--g,var(--pm-k));mask:var(--pm-gm)}
 [data-message-role=assistant] .chat-markdown::before{bottom:-7px;inset-inline-start:calc(50% - 9px);opacity:0;transition:opacity .3s}
 [data-message-role=assistant]:hover .chat-markdown::before{opacity:1}
 /* Persian readability: roomier lines */
 .chat-markdown :is(p,li)[dir=rtl],.chat-markdown [dir=rtl] li{line-height:1.8}
-/* headings: Pac-Man faces the text (mirrored in RTL) over a faint pellet trail; h3 = power pellet */
-/* QA: headings stay normal text flow (flex split "and **bold** `code`" into columns and broke words mid-letter);
-   the sprite is an inline-block before the first word */
+/* headings: clean warm power-pellet marker over faint pellet trail (respecting Pac-Man — no spamming him on every heading) */
 .chat-markdown :is(h1,h2,h3)::before{display:inline-block;margin-inline-end:.45em}
 .chat-markdown :is(h1,h2){padding-bottom:9px;background:var(--pm-dots) 0 100%/14px 5px repeat-x}
-.chat-markdown :is(h1,h2)::before{content:"";width:.85em;height:.85em;vertical-align:-.06em;background:var(--pm-ps) center/contain no-repeat}
-.chat-markdown :is(h1,h2)[dir=rtl]::before{scale:-1 1}
-.chat-markdown h3::before{content:"";width:8px;height:8px;vertical-align:.12em;border-radius:50%;background:var(--pm-p)}
+.chat-markdown :is(h1,h2)::before{content:"";width:9px;height:9px;vertical-align:.08em;border-radius:50%;background:var(--pm-y);box-shadow:0 0 6px #ffd21f66}
+.chat-markdown h3::before{content:"";width:7px;height:7px;vertical-align:.12em;border-radius:50%;background:var(--pm-p)}
 .chat-markdown h4{color:var(--pm-p)!important}
 /* lists: power-pellet bullets, square pellets nested, maze-blue third level; yellow numbers */
 .chat-markdown ul{list-style:none!important}
@@ -212,25 +187,23 @@
 .chat-markdown td{border-bottom:1px dashed #ffb8ae29!important}
 .chat-markdown tr:last-child td{border-bottom:0!important}
 .chat-markdown tbody tr:nth-child(even){background:#4566ff0b}
-/* code blocks: double maze frame, Pac-Man language tag, cherry on "Copied" */
+/* code blocks: double maze frame, clean language tag, cherry on "Copied" (code blocks + message copy buttons!) */
 .dark .chat-markdown-codeblock{border:3px double #4566ff99!important}
 .chat-markdown-codeblock-header{border-bottom:1px dashed #ffb8ae2e;padding-bottom:5px!important}
 .chat-markdown-codeblock-header>span:first-child{color:var(--pm-y)!important}
-.chat-markdown-codeblock-header>span:first-child::before{content:"";width:11px;height:11px;background:var(--pm-ps) center/contain no-repeat}
 .chat-markdown-codeblock-header button{color:var(--pm-p)!important}
 .chat-markdown-codeblock-header button:hover{color:var(--pm-y)!important}
-.chat-markdown-codeblock-header svg.lucide-check{background:var(--pm-ch) center/contain no-repeat!important;stroke:#0000!important}
+:is(.chat-markdown-codeblock-header,[data-message-role] button) svg.lucide-check{background:var(--pm-ch) center/contain no-repeat!important;stroke:#0000!important}
 /* image gallery: maze-framed thumbnails that power up yellow on hover */
 [data-image-gallery]>*{border-radius:7px;box-shadow:0 0 0 1px #4566ff8c,0 0 0 3px #0c0e17e6,0 0 0 4px #4566ff38}
 [data-image-gallery]>:hover{box-shadow:0 0 0 1px var(--pm-y),0 0 0 3px #0c0e17e6,0 0 10px 3px #ffd21f59}
 
 /* ---------- 5. AGENT ACTIVITY: Pac-Man eats through the maze of tasks ---------- */
 /* hide lucide strokes wherever a sprite replaces an icon */
-[data-timeline-row-kind] svg:is(.lucide-hammer,.lucide-brain,.lucide-triangle-alert,.lucide-circle-alert,.lucide-arrow-right-left)>*,[data-timeline-row-kind=work-live] svg:not([class*=chevron],.lucide-brain)>*,[data-thread-now-line] svg>*,.chat-markdown-codeblock-header svg.lucide-check>*{display:none}
-/* finished tool group = eaten pellet; hover = Pac-Man; expanded = Pac-Man facing down into it */
+[data-timeline-row-kind] svg:is(.lucide-hammer,.lucide-brain,.lucide-triangle-alert,.lucide-circle-alert,.lucide-arrow-right-left)>*,[data-timeline-row-kind=work-live] svg:not([class*=chevron],.lucide-brain)>*,[data-thread-now-line] svg>*,:is(.chat-markdown-codeblock-header,[data-message-role] button) svg.lucide-check>*{display:none}
+/* finished tool group = eaten pellet; hover/expanded = lit power pellet (no Pac-Man spam on every tool row) */
 [data-timeline-row-kind=work-toggle] svg.lucide-hammer{background:linear-gradient(var(--pm-p),var(--pm-p)) center/4px 4px no-repeat!important;opacity:.7}
-[data-timeline-row-kind=work-toggle] :is(button:hover,[aria-expanded=true]) svg{background:var(--pm-ps) center/contain no-repeat!important;opacity:1}
-[data-timeline-row-kind=work-toggle] [aria-expanded=true] svg.lucide-hammer{rotate:90deg}
+[data-timeline-row-kind=work-toggle] :is(button:hover,[aria-expanded=true]) svg{background:radial-gradient(var(--pm-y) 0 4px,#0000 4.5px)!important;opacity:1}
 /* thinking = ghost eyes (an eaten ghost going home) */
 [data-timeline-row-kind] svg.lucide-brain{background:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 14'><g fill='%23fff'><ellipse cx='6' cy='7' rx='4.6' ry='5.6'/><ellipse cx='16' cy='7' rx='4.6' ry='5.6'/></g><g fill='%232121de'><circle cx='7.6' cy='7.8' r='2.5'/><circle cx='17.6' cy='7.8' r='2.5'/></g><g fill='%23fff'><circle cx='8.3' cy='6.9' r='.8'/><circle cx='18.3' cy='6.9' r='.8'/></g></svg>") center/contain no-repeat!important;width:28px!important;height:20px!important;margin:-2px -3px!important;max-width:none!important;filter:drop-shadow(0 0 3px #6690ff80)}
 /* errors = Blinky */
@@ -302,17 +275,15 @@
 .dark [data-slot=composer-host]:has(.composer-tiptap > :nth-child(8),.composer-tiptap br:not(.ProseMirror-trailingBreak):nth-of-type(7))::after{--pm-bs:50px;background-image:url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2032%2032'%3E%3Cg%20transform='translate(25%20.6)%20scale(.85)'%3E%3Cpath%20fill='%23ff4f7a'%20d='M0%201.2C0-.4%202-.9%202.6.6%203.2-.9%205.2-.4%205.2%201.2%205.2%202.8%202.6%204.4%202.6%204.4S0%202.8%200%201.2z'/%3E%3C/g%3E%3Cg%20transform='translate(1.6%203)%20scale(.7)'%3E%3Cpath%20fill='%23ff4f7a'%20d='M0%201.2C0-.4%202-.9%202.6.6%203.2-.9%205.2-.4%205.2%201.2%205.2%202.8%202.6%204.4%202.6%204.4S0%202.8%200%201.2z'/%3E%3C/g%3E%3Cpath%20d='M3.4%2012.4l.5%201.3%201.3.5-1.3.5-.5%201.3-.5-1.3-1.3-.5%201.3-.5z'%20fill='%23fff6a8'/%3E%3Cpath%20fill='%23ffc8ff'%20d='M5%2029V15a11%2011%200%200%201%2022%200v14l-3.7-2.8L19.7%2029%2016%2026.2%2012.3%2029l-3.6-2.8z'/%3E%3Cpath%20d='M11.6%2011.6l.9%202%202.1.3-1.5%201.5.4%202.1-1.9-1-1.9%201%20.4-2.1-1.5-1.5%202.1-.3zM20.4%2011.6l.9%202%202.1.3-1.5%201.5.4%202.1-1.9-1-1.9%201%20.4-2.1-1.5-1.5%202.1-.3z'%20fill='%23ffd21f'%20stroke='%23b07800'%20stroke-width='.4'/%3E%3Cellipse%20cx='9.6'%20cy='19.6'%20rx='2'%20ry='1.2'%20fill='%23ff6f9e'%20opacity='.75'/%3E%3Cellipse%20cx='22.4'%20cy='19.6'%20rx='2'%20ry='1.2'%20fill='%23ff6f9e'%20opacity='.75'/%3E%3Cpath%20d='M11.2%2019.2h9.6q-.6%206-4.8%206t-4.8-6z'%20fill='%235a1f52'/%3E%3Cpath%20d='M13.2%2023q2.8-1.8%205.6%200q-1.3%202-2.8%202t-2.8-2z'%20fill='%23ff6f9e'/%3E%3C/svg%3E");filter:drop-shadow(0 0 8px #ffd21f88) drop-shadow(0 2px 4px #0009)}
 @media (max-width:900px){.dark [data-slot=composer-host]::after{display:none}}
 
-/* empty new thread = ATTRACT MODE */
+/* empty new thread = minimal arcade header (no character roll call or bottom clutter) */
 [data-chat-composer-stack] h1{position:relative;color:var(--pm-y)!important;text-shadow:0 0 18px #ffd21f40}
 [data-draft-project-trigger]::before{content:"1UP";margin-inline-end:6px;color:var(--pm-r)}
-/* character roll call, revealed row by row (14s loop) */
-[data-chat-composer-stack] h1::before{content:"";position:absolute;left:50%;bottom:calc(100% + 28px);width:300px;height:128px;translate:-50% 0;pointer-events:none;border-radius:10px;box-shadow:0 0 0 1px #2b55ff38;background:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 236 100'><defs><g id='g'><path d='M-6.5 7V-.5a6.5 6.5 0 0 1 13 0V7l-2.2-1.8L2.2 7 0 5.2-2.2 7l-2.1-1.8z'/><g fill='%23fff'><circle cx='-2.4' cy='-.8' r='1.9'/><circle cx='2.6' cy='-.8' r='1.9'/></g><g fill='%2322d'><circle cx='-1.8' cy='-.5' r='.95'/><circle cx='3.2' cy='-.5' r='.95'/></g></g><clipPath id='c'><rect width='236'><animate attributeName='height' dur='14s' repeatCount='indefinite' calcMode='discrete' values='16;38;58;78;100' keyTimes='0;.08;.18;.28;.38'/></rect></clipPath></defs><g font-family='ui-monospace,Menlo,monospace' font-weight='700' font-size='10' letter-spacing='1' clip-path='url(%23c)'><text x='42' y='10' fill='%23d8dcf0'>CHARACTER / NICKNAME</text><g fill='%23ff2a3d'><use href='%23g' x='18' y='28'/><text x='42' y='32'>-SHADOW</text><text x='150' y='32'>%22BLINKY%22</text></g><g fill='%23ffb8ff'><use href='%23g' x='18' y='48'/><text x='42' y='52'>-SPEEDY</text><text x='150' y='52'>%22PINKY%22</text></g><g fill='%2300e8ff'><use href='%23g' x='18' y='68'/><text x='42' y='72'>-BASHFUL</text><text x='150' y='72'>%22INKY%22</text></g><g fill='%23ffb852'><use href='%23g' x='18' y='88'/><text x='42' y='92'>-POKEY</text><text x='150' y='92'>%22CLYDE%22</text></g></g></svg>") 50%/272px 115px no-repeat #080a14eb}
-@media (max-height:720px){[data-chat-composer-stack] h1::before{display:none}}
 
 /* ---------- 7. MOTION: everything non-essential only when motion is welcome ---------- */
 @media (prefers-reduced-motion:no-preference){
- .dark [data-thread-item]:hover::after{animation:pacman-score-pop 1s ease-out forwards}
- .dark [data-thread-item] .lucide-circle-dot-dashed{animation:pm-fright 2s steps(1) infinite!important}
+ /* cyan score pops when you CLICK / select a thread, not while scrolling past it */
+ .dark [data-thread-item]:is(:active,:has([aria-current=page]))::after{animation:pacman-score-pop 1s ease-out forwards}
+ .dark [data-thread-item] :is(.lucide-circle-dot-dashed,.lucide-message-circle-question,.lucide-message-circle-question-mark,.lucide-circle-help,.lucide-help-circle){animation:pm-fright 2s steps(1) infinite!important}
  [data-timeline-row-kind=work-live] svg:not([class*=chevron],.lucide-brain){animation:pm-blink 1s steps(1) infinite}
  [data-timeline-row-kind=working] div>span::after{animation:pm-eat .6s linear infinite}
  /* buddy: sad sway when empty, gentle bob while writing, bouncier as it gets happier */
@@ -320,10 +291,6 @@
  .dark [data-slot=composer-host]:where(:not(:has([data-chat-composer-body] div[dir=auto]:not([contenteditable]))))::after{animation:pm-bob 2.4s ease-in-out infinite}
  .dark [data-slot=composer-host]:has(.composer-tiptap > :nth-child(2),.composer-tiptap br:not(.ProseMirror-trailingBreak))::after{animation:pm-bob 1.6s ease-in-out infinite}
  .dark [data-slot=composer-host]:has(.composer-tiptap > :nth-child(4),.composer-tiptap br:not(.ProseMirror-trailingBreak):nth-of-type(3))::after,.dark [data-slot=composer-host]:has(.composer-tiptap > :nth-child(8),.composer-tiptap br:not(.ProseMirror-trailingBreak):nth-of-type(7))::after{animation:pm-hop .9s ease-in-out infinite}
- /* coffee-break chase + PRESS START under the composer (new-thread page only) */
- [data-chat-composer-stack]:has(h1)::after{content:"";position:absolute;top:calc(100% + 30px);left:50%;translate:-50% 0;width:100%;height:120px;pointer-events:none;border-radius:10px;box-shadow:0 0 0 1px #2b55ff38;
-  background:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 552 22'><defs><g id='g'><path id='b' d='M-6.5 7V-.5a6.5 6.5 0 0 1 13 0V7l-2.2-1.8L2.2 7 0 5.2-2.2 7l-2.1-1.8z'/><g fill='%23fff'><circle cx='-2.4' cy='-.8' r='1.9'/><circle cx='2.6' cy='-.8' r='1.9'/></g><g fill='%2322d'><circle cx='-1.8' cy='-.5' r='.95'/><circle cx='3.2' cy='-.5' r='.95'/></g></g><g id='f' fill='%23fca' stroke='%23fca'><path d='M-3-2h2v2h-2zM1-2h2v2h-2z'/><path d='M-4.5 3.5l1.5-1 1.5 1 1.5-1 1.5 1 1.5-1 1.5 1' fill='none'/></g><path id='P' fill='%23ffd21f' d='M0 0L6.5-4A7 7 0 1 0 6.5 4Z'><animate attributeName='d' dur='.3s' repeatCount='indefinite' values='M0 0L6.5-4A7 7 0 1 0 6.5 4Z;M0 0L7-.4A7 7 0 1 0 7 .4Z;M0 0L6.5-4A7 7 0 1 0 6.5 4Z'/></path></defs><g><animateTransform attributeName='transform' type='translate' dur='10s' repeatCount='indefinite' values='562 11;-130 11;-130 11' keyTimes='0;.5;1'/><g transform='scale(-1 1)'><use href='%23P'/><use href='%23g' x='-30' fill='%23ff2a3d'/><use href='%23g' x='-50' fill='%23ffb8ff'/><use href='%23g' x='-70' fill='%2300e8ff'/><use href='%23g' x='-90' fill='%23ffb852'/></g></g><g><animateTransform attributeName='transform' type='translate' dur='10s' repeatCount='indefinite' values='-200 11;-200 11;592 11' keyTimes='0;.5;1'/><g fill='%232a3cff'><animate attributeName='fill' dur='0.5s' repeatCount='indefinite' calcMode='discrete' values='%232a3cff;%232a3cff;%23eef'/><use href='%23b'/><use href='%23f'/><use href='%23b' x='20'/><use href='%23f' x='20'/><use href='%23b' x='40'/><use href='%23f' x='40'/><use href='%23b' x='60'/><use href='%23f' x='60'/></g><use href='%23P' transform='translate(-40 0) scale(1.6)'/></g></svg>") 50% 14px/690px 28px no-repeat,
-  url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 320 54'><g font-family='ui-monospace,Menlo,monospace' font-weight='700' font-size='11' letter-spacing='2' text-anchor='middle'><text x='160' y='12' fill='%23ffb852'>PRESS START<animate attributeName='opacity' dur='1.2s' repeatCount='indefinite' calcMode='discrete' values='1;.15'/></text><text x='160' y='32' fill='%2300e8ff' font-size='9'>INSERT COIN %C2%B7 CREDIT 0</text><text x='160' y='50' fill='%23ffb8ae' font-size='8'>%C2%A9 1980 %C2%B7 HIGH SCORE 9980</text></g></svg>") 50% 100%/370px 62px no-repeat #080a14eb}
 }
 @keyframes pm-fright{80%{background-color:#f4f4ff}}
 @keyframes pm-blink{50%{opacity:.25}}
